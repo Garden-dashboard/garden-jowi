@@ -637,7 +637,7 @@ td .st{display:inline-block;background:var(--pill);border-radius:6px;padding:0 6
     x.onreadystatechange=function(){
       if(x.readyState!==4)return;
       var r=null;try{r=JSON.parse(x.responseText)}catch(e){}
-      if(x.status===401&&path!=='/login'){logout('Qayta kiring');return cb('Qayta kirish kerak',null)}
+      if(x.status===401&&path!=='/login'&&path!=='/sso'){logout('Qayta kiring');return cb('Qayta kirish kerak',null)}
       if(x.status>=200&&x.status<300&&r&&r.ok)return cb(null,r);
       cb(r&&r.error?r.error:(x.status?'Server xatosi ('+x.status+')':'Internet yo\'q, serverga ulanib bo\'lmadi'),null);
     };
@@ -1390,7 +1390,15 @@ td .st{display:inline-block;background:var(--pill);border-radius:6px;padding:0 6
   (function(){var bs=$('tseg').getElementsByTagName('button');for(var i=0;i<bs.length;i++)bs[i].onclick=function(){setTheme(this.getAttribute('data-t'))};setTheme(load('gj_theme','auto'))})();
   $('out').onclick=function(){logout('')};
   buildMenu();cur=blank();fill();drawCats();drawItems();drawOrder();drawCount();drawMe();drawAdmin();
-  if(token){loadSettings();loadBron(function(){drawList()});loadCosts()}else showLogin('');
+  /* Ofis (ofis.olimpgarden.uz) ichidan ochilganda: #sso=ruxsatnoma bilan login so'ramasdan kirish */
+  var ssoM=location.hash.match(/[#&]sso=([^&]+)/);
+  if(ssoM){
+    history.replaceState(null,'',location.pathname+location.search);
+    api('POST','/sso',{ticket:decodeURIComponent(ssoM[1])},function(err,r){
+      if(!err&&r&&r.token){token=r.token;me=r.login;store('gj_token',token);store('gj_login',me);$('login').hidden=true;drawMe();if(!cur.manager){cur.manager=me;fill()}}
+      if(token){loadSettings();loadBron(function(){drawList()});loadCosts()}else showLogin('');
+    });
+  }else if(token){loadSettings();loadBron(function(){drawList()});loadCosts()}else showLogin('');
   if(location.hash){var hv=location.hash.slice(1);if($('v-'+hv))show(hv)}
 })();
 </script>
