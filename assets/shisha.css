@@ -5,7 +5,7 @@
   --serif2:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:Inter,'Segoe UI',Arial,sans-serif;
   --ivory:#e9e2d4;--ink:#13221d;--muted:#4d5a53;--ink2:#34423b;--line:rgba(19,34,29,.14);
-  --glass:rgba(255,253,248,.74);--glass2:rgba(255,255,255,.5);--edge:rgba(255,255,255,.85);--line2:rgba(19,34,29,.09);
+  --glass:rgba(255,253,248,.74);--pop:rgba(255,253,248,.97);--glass2:rgba(255,255,255,.5);--edge:rgba(255,255,255,.85);--line2:rgba(19,34,29,.09);
   --gl-shadow:0 18px 40px -24px rgba(20,35,24,.55);
   --field:rgba(255,255,255,.66);--soft:rgba(243,239,229,.7);--pill:rgba(7,61,70,.08);--gold:#7d5d16;--ok:#246443;
   --bgimg:url(bg.jpg);
@@ -15,7 +15,7 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --ivory:#121a17;--ink:#eef2e6;--muted:#b3bdab;--ink2:#d2d9cc;--line:rgba(238,242,230,.15);
-  --glass:rgba(22,34,30,.52);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.1);--line2:rgba(238,242,230,.08);
+  --glass:rgba(22,34,30,.52);--pop:rgba(20,31,27,.97);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.1);--line2:rgba(238,242,230,.08);
   --gl-shadow:0 20px 44px -26px rgba(0,0,0,.9);
   --field:rgba(255,255,255,.06);--soft:rgba(255,255,255,.07);--pill:rgba(255,255,255,.08);--gold:#d9b668;--ok:#79b98a;
   --veil:linear-gradient(180deg,rgba(18,28,24,.4),rgba(18,28,24,.74) 45%,rgba(18,28,24,.92));
@@ -24,7 +24,7 @@
 }}
 :root[data-theme="dark"]{
   --ivory:#121a17;--ink:#eef2e6;--muted:#b3bdab;--ink2:#d2d9cc;--line:rgba(238,242,230,.15);
-  --glass:rgba(22,34,30,.52);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.1);--line2:rgba(238,242,230,.08);
+  --glass:rgba(22,34,30,.52);--pop:rgba(20,31,27,.97);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.1);--line2:rgba(238,242,230,.08);
   --gl-shadow:0 20px 44px -26px rgba(0,0,0,.9);
   --field:rgba(255,255,255,.06);--soft:rgba(255,255,255,.07);--pill:rgba(255,255,255,.08);--gold:#d9b668;--ok:#79b98a;
   --veil:linear-gradient(180deg,rgba(18,28,24,.4),rgba(18,28,24,.74) 45%,rgba(18,28,24,.92));
@@ -133,7 +133,9 @@ td.num{font-size:17px}
 .sumrow span{letter-spacing:.03em;text-transform:none;font-size:12px}
 .sumrow b{font-size:26px;font-weight:600}
 .tools input,.tools select{background:var(--field);border-color:var(--line2)}
-.calpop{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-color:var(--line)}
+/* kalendar oynasi: deyarli to'q fon (orqadagi raqamlar ko'rinmasin), 2026-12-29 */
+.calpop{background:var(--pop);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-color:var(--line);box-shadow:0 24px 48px -12px rgba(0,0,0,.55)}
+.calhead .nav-m{color:var(--gold);font-size:22px}
 .calhead .nav-m:hover,.cal .d:hover{background:var(--soft)}
 .chips button{background:var(--field);color:var(--ink)}
 .chips button.on{background:var(--btn);border-color:var(--btn);color:var(--btnfg)}
